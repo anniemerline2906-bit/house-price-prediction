@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏠 House Price Predictor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            font-weight: 700;
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+            position: relative;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .predict-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .predict-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .predict-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .prediction {
+            margin-top: 30px;
+            padding: 24px;
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            font-size: 1.8em;
+            font-weight: 700;
+            animation: bounceIn 0.6s ease-out;
+        }
+        
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.8); }
+            50% { transform: scale(1.05); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        .error {
+            margin-top: 30px;
+            padding: 24px;
+            background: linear-gradient(135deg, #f87171, #ef4444);
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏠 House Price Predictor</h1>
+        <form method="POST">
+            <div class="form-group">
+                <label>📏 Area (sqft)</label>
+                <input type="number" name="area" value="2000" min="500" max="10000" required>
+            </div>
+            
+            <div class="form-group">
+                <label>🛏️ Bedrooms</label>
+                <input type="number" name="bedrooms" value="3" min="1" max="10" required>
+            </div>
+            
+            <div class="form-group">
+                <label>🚿 Bathrooms</label>
+                <input type="number" name="bathrooms" value="2" min="1" max="10" required>
+            </div>
+            
+            <div class="form-group">
+                <label>🏛️ Floors</label>
+                <input type="number" name="floors" value="2" min="1" max="5" required>
+            </div>
+            
+            <div class="form-group">
+                <label>📅 Year Built</label>
+                <input type="number" name="year_built" value="2000" min="1900" max="2025" required>
+            </div>
+            
+            <div class="form-group">
+                <label>📍 Location</label>
+                <select name="location" required>
+                    <option value="">Select Location</option>
+                    <option>Downtown</option>
+                    <option>Rural</option>
+                    <option>Suburban</option>
+                    <option>Urban</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>⭐ Condition</label>
+                <select name="condition" required>
+                    <option value="">Select Condition</option>
+                    <option>Excellent</option>
+                    <option>Good</option>
+                    <option>Fair</option>
+                    <option>Poor</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>🚗 Garage</label>
+                <select name="garage" required>
+                    <option value="">Select</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="predict-btn">🔮 Predict Price</button>
+        </form>
+        
+        {% if prediction %}
+            <div class="prediction">
+                💰 ${{ "%.0f"|format(prediction) }}
+            </div>
+        {% endif %}
+        
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
+
